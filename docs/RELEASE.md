@@ -12,7 +12,7 @@
 
 ## V2 release candidate
 
-Tag `v2.0.0-rc.1` records the local two-system candidate. The V2 [changelog](../CHANGELOG.md) and [audit](V2_AUDIT.md) summarize release contents and verification. The live site is the published V1 demo. V2 publication requires merging the verified candidate and dispatching the Pages workflow.
+Tag `v2.0.0-rc.1` records the two-system release candidate. The [changelog](../CHANGELOG.md) and [V2 audit](V2_AUDIT.md) summarize the release contents and validation. [GitHub Actions](https://github.com/emreedonmez/hydroscope/actions) records hosted builds and deployments. The [V1 release](https://github.com/emreedonmez/hydroscope/releases/tag/v1.0.0-rc.1) remains available for reproducing the baseline.
 
 ## Updating the demo
 

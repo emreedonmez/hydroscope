@@ -7,7 +7,7 @@
 - Aviation adapter validated 11 files and replicated the diagnosis workflow on 830 five-second windows across two recording folds. See [dataset constraints and results](CROSS_DATASET_EVALUATION.md).
 - Split-conformal coverage and held-combination isolation reviewed. See the [statistical analysis](STATISTICAL_ANALYSIS.md).
 - Local WebSocket and browser-only playback share real exported decision states. Results are available as JSON and CSV through the V2 Benchmark Center.
-- The local candidate is documented in the [research report](RESEARCH_REPORT.md) and [V2 audit](V2_AUDIT.md). The public site remains the published V1 replay.
+- The candidate is documented in the [research report](RESEARCH_REPORT.md) and [V2 audit](V2_AUDIT.md). [Public replay](https://emreedonmez.github.io/hydroscope/) and [hosted quality checks](https://github.com/emreedonmez/hydroscope/actions) are tracked independently of the local experiment run.
 
 ## V1 baseline
 

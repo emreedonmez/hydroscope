@@ -19,4 +19,4 @@
 - Ruff, scoped mypy, ESLint, TypeScript and both frontend builds passed on Windows. The V1 core coverage gate remains at 97% in this run. The Python and npm audits reported no known dependency vulnerabilities.
 - The API uses recorded assets. No hardware connection or industrial safety validation was exercised.
 
-V2 is a local release candidate. Published V1 content remains available. Linux execution of the V2 candidate and hosted V2 verification are pending. See the [research report](RESEARCH_REPORT.md) for scientific limits and [operations](OPERATIONS.md) for reproduction.
+The local audit used Windows. GitHub Actions records the hosted Linux and Windows checks and Pages deployment. [Workflow results](https://github.com/emreedonmez/hydroscope/actions) See the [research report](RESEARCH_REPORT.md) for scientific limits and [operations](OPERATIONS.md) for reproduction.
