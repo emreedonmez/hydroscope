@@ -33,8 +33,8 @@ export default defineConfig(({ mode }) => ({
   base: './',
   define: { __REPLAY__: JSON.stringify(mode === 'replay') },
   publicDir: mode === 'replay' ? 'public' : false,
-  server: { proxy: { '/api': 'http://127.0.0.1:8765' } },
-  preview: { proxy: { '/api': 'http://127.0.0.1:8765' } },
+  server: { proxy: { '/api': { target: 'http://127.0.0.1:8765', ws: true } } },
+  preview: { proxy: { '/api': { target: 'http://127.0.0.1:8765', ws: true } } },
   build: { rolldownOptions: { output: { codeSplitting: {
     groups: [{ name: 'chart-renderer', test: /node_modules[\\/]zrender[\\/]/ }],
   } } } },

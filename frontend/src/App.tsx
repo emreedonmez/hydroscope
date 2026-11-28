@@ -15,6 +15,8 @@ import type {
 } from './model'
 
 const Chart = lazy(() => import('./Chart').then(module => ({ default: module.Chart })))
+const ResearchBenchmarks = lazy(() => import('./ResearchBenchmarks'))
+const ResearchReplay = lazy(() => import('./ResearchReplay'))
 
 const views = [
   { id: 'overview', label: 'System Overview', icon: LayoutGrid },
@@ -22,6 +24,7 @@ const views = [
   { id: 'sensors', label: 'Sensor Explorer', icon: Activity },
   { id: 'robustness', label: 'Robustness Laboratory', icon: Beaker },
   { id: 'benchmarks', label: 'Benchmark Center', icon: ChartNoAxesCombined },
+  { id: 'replay', label: 'Recorded Replay', icon: Play },
   { id: 'history', label: 'History & Reports', icon: ClipboardList },
 ] as const
 type View = typeof views[number]['id']
@@ -354,8 +357,13 @@ function BenchmarkView({ result }: { result: Benchmark }) {
 
 function Benchmarks() {
   const data = useResource(api.benchmarks)
-  return <><div className="title-row"><div><h1>Benchmark Center</h1><p>Measured results on held-out UCI hydraulic test-rig cycles.</p></div></div>
-    {data.value ? <BenchmarkView result={data.value} /> : <Pending error={data.error} />}</>
+  const [research, setResearch] = useState(false)
+  return <><div className="title-row"><div><h1>Benchmark Center</h1><p>Executed studies of fault diagnosis and sensor acquisition.</p></div></div>
+    <div className="toolbar research-tabs" role="group" aria-label="Benchmark study">
+      <button className={research ? 'secondary' : 'primary'} aria-pressed={!research} onClick={() => setResearch(false)}>V1 benchmark</button>
+      <button className={research ? 'primary' : 'secondary'} aria-pressed={research} onClick={() => setResearch(true)}>V2 policy study</button>
+    </div>
+    {research ? <ResearchBenchmarks staticReplay={api.replayMode} /> : data.value ? <BenchmarkView result={data.value} /> : <Pending error={data.error} />}</>
 }
 
 function History() {
@@ -388,11 +396,11 @@ export function App() {
     <aside className="rail">
       <a href="#overview" className="brand" aria-label="HydroScope overview"><span className="brand-icon"><Activity size={24} /></span><span><strong>HydroScope</strong><small>Hydraulic diagnostics</small></span></a>
       <nav aria-label="Workstation views">{views.map(item => <a key={item.id} href={`#${item.id}`} aria-current={view === item.id ? 'page' : undefined}><item.icon size={18} /><span>{item.label}</span></a>)}</nav>
-      <div className="rail-footer"><span><i />{api.replayMode ? 'Recorded-case replay' : 'Local inference'}</span><small>UCI hydraulic test rig</small></div>
+      <div className="rail-footer"><span><i />{api.replayMode ? 'Recorded-case replay' : 'Local inference'}</span><small>{view === 'replay' ? 'Experimental recordings' : 'UCI hydraulic test rig'}</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar"><div><PanelTop size={17} /><span>Workstation</span><ChevronRight size={14} /><strong>{active.label}</strong></div>
-        {selected && <label className="cycle-select">Recorded cycle <select value={selected.cycle} onChange={event => setCycle(Number(event.target.value))}>{session.value?.cases.map(item => <option key={item.cycle} value={item.cycle}>{labelCycle(item.cycle)}</option>)}</select></label>}
+        {selected && view !== 'replay' && <label className="cycle-select">Recorded cycle <select value={selected.cycle} onChange={event => setCycle(Number(event.target.value))}>{session.value?.cases.map(item => <option key={item.cycle} value={item.cycle}>{labelCycle(item.cycle)}</option>)}</select></label>}
       </header>
       <main id="main" tabIndex={-1} className="workspace-content">
         {session.error && <div className="notice error" role="alert">{session.error} <button className="secondary" onClick={() => setReload(reload + 1)}>Retry connection</button></div>}
@@ -402,11 +410,12 @@ export function App() {
           {view === 'diagnostics' && <Workbench key={selected.cycle} cycle={selected.cycle} />}
           {view === 'sensors' && <Sensors cycle={selected.cycle} selected={channel} setSelected={setChannel} />}
           {view === 'robustness' && <Laboratory key={selected.cycle} cycle={selected.cycle} />}
-        </> : !session.error && view !== 'benchmarks' && view !== 'history' && <Pending text={session.value ? 'No recorded cycles are available.' : 'Connecting to HydroScope…'} />}
+        </> : !session.error && view !== 'benchmarks' && view !== 'history' && view !== 'replay' && <Pending text={session.value ? 'No recorded cycles are available.' : 'Connecting to HydroScope…'} />}
         {view === 'benchmarks' && <Benchmarks />}
         {view === 'history' && <History />}
+        {view === 'replay' && <ResearchReplay staticReplay={api.replayMode} />}
         </Suspense>
-        <footer className="footer"><span>{api.replayMode ? 'Recorded-case replay' : 'Local diagnostic workstation'}</span><span>Research decision support · UCI 447</span></footer>
+        <footer className="footer"><span>{api.replayMode ? 'Recorded-case replay' : 'Local diagnostic workstation'}</span><span>Research decision support</span></footer>
       </main>
     </div>
   </div>

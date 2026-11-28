@@ -19,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from threadpoolctl import threadpool_limits
 
 from .diagnostics import AcquisitionCosts, DecisionCosts, Settings, diagnose, feature_reader
+from .research_api import router as research_router
 from .robustness import corrupted_features
 from .schema import BENCHMARKS, BITS, CHANNELS, ROOT, ROWS, SEED
 from .service import Service, paired_signal, telemetry
@@ -198,6 +199,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 BASE = "/api/v1"
+app.include_router(research_router)
 
 
 @app.exception_handler(HTTPException)

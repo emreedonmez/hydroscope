@@ -8,7 +8,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 use([LineChart, GridComponent, TooltipComponent, DataZoomComponent, LegendComponent, CanvasRenderer])
 
 type Series = { name: string; points: [number, number][] }
-const colors = ['#0a7e75', '#bf6337', '#4d659f', '#8566a1']
+const colors = ['#0a7e75', '#bf6337', '#4d659f', '#8566a1', '#987025', '#527743', '#9a4b67', '#1f6c91', '#7a5532', '#213b46']
 
 export function Chart({ series, x, y, zoom = false }: { series: Series[]; x: string; y: string; zoom?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
@@ -25,7 +25,7 @@ export function Chart({ series, x, y, zoom = false }: { series: Series[]; x: str
       animation: false,
       color: colors,
       textStyle: { fontFamily: 'Barlow, sans-serif', color: '#425663' },
-      legend: detail ? { top: 2 } : undefined,
+      legend: detail ? { top: 2, type: series.length > 5 ? 'scroll' : 'plain' } : undefined,
       grid: { left: 59, right: 24, top: detail ? 46 : 18, bottom: zoom ? 70 : 45 },
       tooltip: { trigger: 'axis', confine: true, valueFormatter: (value: unknown) => Number(value).toFixed(3) },
       xAxis: { type: 'value', name: x, nameLocation: 'center', nameGap: 26, axisLabel: { color: '#51636d' } },
