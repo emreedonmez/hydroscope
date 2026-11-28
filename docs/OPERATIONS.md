@@ -35,6 +35,25 @@ npm --prefix frontend run preview
 
 GitHub Pages serves the same static assets. All asset paths are relative. Node and the API are unnecessary for viewing the hosted build. The replay controls adjust acquisition budget, observed groups and unavailable groups within exported state transitions. Simulations use six precomputed PS1 corruptions at fixed intensity and seed. Local history persists in `artifacts/history.sqlite3`.
 
+## Reproduce the V2 studies
+
+Use the V1 dataset preparation and model training commands in the [README](../README.md). V2 reuses the resulting model bundle and leaves the V1 benchmark and replay untouched. A retrained bundle can have a different hash because training telemetry is serialized with the estimators. Executed V2 exports record the hash used for that run.
+
+```sh
+uv run --project backend --locked python scripts/prepare_aviation.py
+uv run --project backend --locked --offline python scripts/research_v2.py
+```
+
+The aviation command verifies the 196 MB official ZIP and builds a local feature and waveform-preview cache. Pass `--archive "/path/to/aviation.zip"` to use a verified manual download. The research command saves its development selection before scoring UCI test outcomes and then builds results JSON, aggregate and paired CSVs, and the recorded-case catalog. A clean checkout can view the committed outputs without downloading the second archive.
+
+The default three loss profiles can be overridden in a separate experiment. For example, save `{"balanced":{"missed_severe":20,"abstention":2}}` as a JSON file and run:
+
+```sh
+uv run --project backend --locked --offline python scripts/research_v2.py --loss-config penalties.json --output-dir artifacts/v2-custom
+```
+
+The UI shows the published presets. The local replay uses `/api/v2/replay/stream` through the same localhost origin or the Vite development proxy. The static build uses the exported waveform chunks. Both show decision evidence derived from completed recorded windows.
+
 ## Quality checks
 
 ```sh

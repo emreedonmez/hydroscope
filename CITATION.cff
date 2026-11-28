@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Cite this software and its UCI dataset when using HydroScope."
+message: "Cite this software and the relevant dataset when using HydroScope."
 title: "HydroScope: Intelligent Industrial Diagnostics"
 type: software
-version: 1.0.0-rc.1
+version: 2.0.0-rc.1
 authors:
   - name: HydroScope contributors
 license: MIT
@@ -18,4 +18,13 @@ references:
         family-names: Schütze
     year: 2015
     doi: 10.24432/C5CW21
+    license: CC-BY-4.0
+  - type: data
+    title: Experimental Data for Aviation Piston Pumps
+    authors:
+      - given-names: Jiming
+        family-names: Ma
+    year: 2025
+    version: '1'
+    doi: 10.17632/xw8gjjk9km.1
     license: CC-BY-4.0

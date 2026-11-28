@@ -2,13 +2,28 @@
 
 HydroScope is a CPU-only diagnostic workstation for hydraulic test rigs. It estimates the condition of four components from multivariate time series and uses expected diagnostic loss to decide which sensor group to inspect next.
 
-[![Release candidate](https://img.shields.io/badge/status-release%20candidate-14766b)](CHANGELOG.md)
+[![Release candidate](https://img.shields.io/badge/status-V2%20release%20candidate-14766b)](CHANGELOG.md)
 [![Software license: MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 [![Dataset license: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](DATA_LICENSE.md)
 
-**[Explore the recorded-case demo](https://emreedonmez.github.io/hydroscope/)**
+**[Explore the published V1 recorded-case demo](https://emreedonmez.github.io/hydroscope/)**
 
 ![HydroScope overview with four component diagnoses and the hydraulic circuit schematic](docs/images/overview.png)
+
+## V2 research results
+
+V2 adds development-matched cost comparisons, asymmetric action losses, split-conformal coverage measurements, held-combination novelty detection and a fitted-Q benchmark. The V2 workstation includes both recorded systems and downloadable experimental evidence.
+
+| Study | Measured outcome |
+| --- | --- |
+| UCI pressure-first cascade | 92.69% accuracy at 5.80 mean cost units |
+| UCI risk-aware reserve mixture | 90.14% accuracy, 94.00% severe recall at 5.99 units |
+| Aviation recording holdout | 91.69% window accuracy across 11 held-out recording files using random forest |
+| UCI full-mask prediction sets | Observed coverage ranged from 38.03% to 89.44% at nominal 90% |
+
+The UCI comparisons are retrospective. Average costs were targeted on development data and differed on test rows. Aviation uses native wear labels and recording-level folds. The two corpora support separate method evaluation. [Research report](docs/RESEARCH_REPORT.md), [policy benchmarks](docs/POLICY_BENCHMARKS.md) and [aviation evaluation](docs/CROSS_DATASET_EVALUATION.md)
+
+![V2 Benchmark Center showing UCI cost and performance curves](docs/images/v2-benchmarks.png)
 
 ## What HydroScope does
 
@@ -18,9 +33,9 @@ HydroScope is a CPU-only diagnostic workstation for hydraulic test rigs. It esti
 - **Benchmark Center** compares model families, calibration, sensor ablations, permutation importance and acquisition policies.
 - **History and reports** saves local diagnostic sessions in SQLite and exports the evidence and decision trace as JSON.
 
-The local workstation computes predictions from the model bundle. The static demo replays five held-out cycles and evaluates acquisition choices using precomputed model outputs.
+The local V1 workbench computes predictions from the model bundle. The V2 replay streams selected UCI and aviation recordings over a local WebSocket. Its static build plays the same exported cases and decision states in the browser.
 
-## Held-out results
+## V1 held-out results
 
 The primary benchmark uses 284 held-out cycles assigned in 25-cycle proxy blocks. Accuracy pools predictions across the four components. Costs are relative simulation units.
 
@@ -58,7 +73,7 @@ uv run --project backend --locked uvicorn hydroscope.api:app --host 127.0.0.1 --
 npm --prefix frontend run dev
 ```
 
-Open the [local workstation](http://127.0.0.1:5173/) or the [OpenAPI explorer](http://127.0.0.1:8765/docs). On Windows PowerShell, use `npm.cmd` if script execution is restricted. After setup, the app runs offline. Manual data placement and single-port serving are covered in the [operations guide](docs/OPERATIONS.md).
+Open the [local workstation](http://127.0.0.1:5173/) or the [OpenAPI explorer](http://127.0.0.1:8765/docs). On Windows PowerShell, use `npm.cmd` if script execution is restricted. After setup, the app runs offline. Committed V2 exports are ready for the Benchmark Center and Recorded Replay. Manual data placement and single-port serving are covered in the [operations guide](docs/OPERATIONS.md).
 
 ## Dataset and method
 
@@ -81,6 +96,8 @@ Training, calibration, policy development and testing use disjoint proxy blocks.
 ```sh
 uv run --project backend --locked python scripts/benchmark.py
 uv run --project backend --locked python scripts/export_demo.py
+uv run --project backend --locked python scripts/prepare_aviation.py
+uv run --project backend --locked --offline python scripts/research_v2.py
 uv run --project backend --locked pytest backend/tests
 npm --prefix frontend test
 npm --prefix frontend run build:replay
@@ -98,4 +115,4 @@ npm --prefix frontend run build:replay
 
 The proxy blocks can share experimental regimes, and accumulator performance was sensitive to split choice. External validation would require independent rigs, documented experiment groups and measured sensor costs. [Limitations](docs/LIMITATIONS.md) and [contribution guide](CONTRIBUTING.md)
 
-HydroScope is an independent project released under the [MIT license](LICENSE). The UCI dataset by Nikolai Helwig, Eliseo Pignanelli and Andreas Schütze is distributed under CC BY 4.0. [Data attribution](DATA_LICENSE.md)
+HydroScope is an independent project released under the [MIT license](LICENSE). The UCI dataset by Nikolai Helwig, Eliseo Pignanelli and Andreas Schütze and the aviation pump dataset by Jiming Ma are distributed under CC BY 4.0. [Data attribution](DATA_LICENSE.md)
