@@ -41,10 +41,10 @@ def columns_for(mask: int) -> tuple[int, ...]:
     return tuple(index for index, column in enumerate(COLUMNS) if column.split(".")[0] in channels)
 
 
-def extract(signal: np.ndarray, rate: int) -> np.ndarray:
+def extract(signal: np.ndarray, rate: int, seconds: int = SECONDS) -> np.ndarray:
     x = np.asarray(signal, dtype=np.float64)
-    if x.ndim != 2 or x.shape[1] != rate * SECONDS or not np.isfinite(x).all():
-        raise ValueError("Expected finite complete 60-second cycles")
+    if x.ndim != 2 or x.shape[1] != rate * seconds or not np.isfinite(x).all():
+        raise ValueError(f"Expected finite complete {seconds}-second cycles")
     mean = x.mean(axis=1)
     centered = x - mean[:, None]
     std = centered.std(axis=1)
