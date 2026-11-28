@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Cite this software and its UCI dataset when using HydroScope."
+title: "HydroScope: Intelligent Industrial Diagnostics"
+type: software
+version: 1.0.0-rc.1
+authors:
+  - name: HydroScope contributors
+license: MIT
+references:
+  - type: data
+    title: Condition monitoring of hydraulic systems
+    authors:
+      - given-names: Nikolai
+        family-names: Helwig
+      - given-names: Eliseo
+        family-names: Pignanelli
+      - given-names: Andreas
+        family-names: Schütze
+    year: 2015
+    doi: 10.24432/C5CW21
+    license: CC-BY-4.0

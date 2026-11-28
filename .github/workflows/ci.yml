@@ -1,0 +1,48 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          version: '0.12.10'
+      - run: uv sync --project backend --locked --python 3.12
+      - run: uv run --project backend --locked ruff check backend/src backend/tests scripts
+      - run: uv run --project backend --locked ruff format --check backend/src backend/tests scripts
+      - run: uv run --project backend --locked mypy backend/src/hydroscope/diagnostics.py backend/src/hydroscope/robustness.py backend/src/hydroscope/features.py --follow-imports=silent
+      - run: uv run --project backend --locked coverage run --source hydroscope.diagnostics,hydroscope.robustness -m pytest backend/tests
+      - run: uv run --project backend --locked coverage report --fail-under=85
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
