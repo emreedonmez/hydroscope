@@ -23,8 +23,8 @@ Status is a verified local release candidate. The review covers the implementati
 
 The Windows run used the real 2,205-cycle UCI release and recorded 26 passing Pytest tests. Statement coverage was 98% in diagnosis/acquisition and 94% in robustness, or 97% combined. Ruff, scoped mypy, ESLint, TypeScript and both frontend builds passed. Four Vitest checks cover replay invariants. Three Playwright tests cover repository-relative navigation, mobile width, and a real local diagnosis saved to SQLite and exported as JSON. The single-port build served its JavaScript assets and produced a four-component diagnosis under a three-unit budget with uv in offline mode.
 
-The installed WSL Ubuntu registration points to a missing virtual disk, so Linux execution remains unverified. The CI workflow includes Linux and Windows jobs and awaits publication. The Browser-facing API uses its current FastAPI stack. The test client emits an upstream HTTPX deprecation warning.
+GitHub Actions passed the fixture-based backend suite on Ubuntu and Windows and the frontend suite on Ubuntu. The full UCI benchmark was executed on Windows. The hosted replay passed Chromium checks for sensor acquisition, telemetry, robustness simulation, benchmarks and mobile layout. The test client emits an upstream HTTPX deprecation warning.
 
 Scientific limitations include one rig, proxy grouping, a strong pressure-only baseline, weaker accumulator generalization and calibration sensitivity. A within-training-fold parameter grid is supplemental to the fixed primary release models. See [benchmark evidence](BENCHMARKS.md), [protocol](EXPERIMENTAL_PROTOCOL.md) and [known limitations](LIMITATIONS.md).
 
-GitHub publication, hosted Pages verification and a public release require the maintainer's authorization. See [publication instructions](RELEASE.md).
+The public repository, Pages demo and release candidate are documented in the [publication record](RELEASE.md).

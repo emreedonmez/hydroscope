@@ -1,6 +1,6 @@
 # Publication
 
-Proposed repository slug `hydroscope` in the maintainer's namespace. The same slug already exists in another namespace for a different product. Use the full title **HydroScope — Intelligent Industrial Diagnostics** when introducing the project.
+**HydroScope — Intelligent Industrial Diagnostics** is published at [emreedonmez/hydroscope](https://github.com/emreedonmez/hydroscope). The [recorded-case demo](https://emreedonmez.github.io/hydroscope/) is served by GitHub Pages.
 
 **GitHub description**
 
@@ -10,11 +10,8 @@ Proposed repository slug `hydroscope` in the maintainer's namespace. The same sl
 
 `machine-learning` `industrial-ai` `fault-diagnosis` `condition-monitoring` `time-series` `explainable-ai` `active-feature-acquisition` `uncertainty-quantification` `python` `fastapi` `react` `scikit-learn` `sensor-fusion`
 
-After publication authorization:
+## Updating the demo
 
-1. Create an empty public GitHub repository in the confirmed namespace, then add its verified remote and push the local history and release-candidate tag.
-2. Set the description and topics above. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
-3. Dispatch the Pages workflow on `main`. Confirm the resulting environment URL opens, replay controls work under the repository prefix, and the developer console reports no asset failures.
-4. Add the verified live link to README and draft a pre-release from the release-candidate tag. The changelog supplies initial release notes.
+The Pages source is GitHub Actions. Dispatch **Publish recorded-case replay** on `main` after changing the frontend or benchmark exports. Verify the live site, recorded-case controls and repository-relative assets. Use the changelog when preparing the next GitHub release.
 
 Software is MIT. Keep the data and third-party notices in the static build and repository.

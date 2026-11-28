@@ -6,6 +6,8 @@ HydroScope is a CPU-only diagnostic workstation for hydraulic test rigs. It esti
 [![Software license: MIT](https://img.shields.io/badge/software-MIT-blue)](LICENSE)
 [![Dataset license: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](DATA_LICENSE.md)
 
+**[Explore the recorded-case demo](https://emreedonmez.github.io/hydroscope/)**
+
 ![HydroScope overview with four component diagnoses and the hydraulic circuit schematic](docs/images/overview.png)
 
 ## What HydroScope does
