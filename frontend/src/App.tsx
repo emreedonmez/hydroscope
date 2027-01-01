@@ -15,6 +15,7 @@ import type {
 } from './model'
 
 const Chart = lazy(() => import('./Chart').then(module => ({ default: module.Chart })))
+const Budget = lazy(() => import('./Budget'))
 const ResearchBenchmarks = lazy(() => import('./ResearchBenchmarks'))
 const ResearchReplay = lazy(() => import('./ResearchReplay'))
 
@@ -357,13 +358,14 @@ function BenchmarkView({ result }: { result: Benchmark }) {
 
 function Benchmarks() {
   const data = useResource(api.benchmarks)
-  const [research, setResearch] = useState(false)
+  const [study, selectStudy] = useState(new URLSearchParams(window.location.search).get('study') === 'budget' ? 'budget' : 'v1')
   return <><div className="title-row"><div><h1>Benchmark Center</h1><p>Executed studies of fault diagnosis and sensor acquisition.</p></div></div>
     <div className="toolbar research-tabs" role="group" aria-label="Benchmark study">
-      <button className={research ? 'secondary' : 'primary'} aria-pressed={!research} onClick={() => setResearch(false)}>V1 benchmark</button>
-      <button className={research ? 'primary' : 'secondary'} aria-pressed={research} onClick={() => setResearch(true)}>V2 policy study</button>
+      <button className={study==='v1' ? 'primary' : 'secondary'} aria-pressed={study==='v1'} onClick={() => selectStudy('v1')}>V1 benchmark</button>
+      <button className={study==='v2' ? 'primary' : 'secondary'} aria-pressed={study==='v2'} onClick={() => selectStudy('v2')}>V2 policy study</button>
+      <button className={study==='budget' ? 'primary' : 'secondary'} aria-pressed={study==='budget'} onClick={() => selectStudy('budget')}>Equal budget</button>
     </div>
-    {research ? <ResearchBenchmarks staticReplay={api.replayMode} /> : data.value ? <BenchmarkView result={data.value} /> : <Pending error={data.error} />}</>
+    {study==='budget' ? <Budget /> : study==='v2' ? <ResearchBenchmarks staticReplay={api.replayMode} /> : data.value ? <BenchmarkView result={data.value} /> : <Pending error={data.error} />}</>
 }
 
 function History() {

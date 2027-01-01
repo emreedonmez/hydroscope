@@ -24,8 +24,8 @@ jobs:
       - run: uv sync --project backend --locked --python 3.12
       - run: uv run --project backend --locked ruff check backend/src backend/tests scripts
       - run: uv run --project backend --locked ruff format --check backend/src backend/tests scripts
-      - run: uv run --project backend --locked mypy backend/src/hydroscope/diagnostics.py backend/src/hydroscope/robustness.py backend/src/hydroscope/features.py --follow-imports=silent
-      - run: uv run --project backend --locked coverage run --source hydroscope.diagnostics,hydroscope.robustness -m pytest backend/tests
+      - run: uv run --project backend --locked mypy --config-file backend/pyproject.toml backend/src/hydroscope/budget.py backend/src/hydroscope/diagnostics.py backend/src/hydroscope/robustness.py backend/src/hydroscope/features.py --follow-imports=silent
+      - run: uv run --project backend --locked coverage run --source hydroscope.diagnostics,hydroscope.robustness,hydroscope.budget -m pytest backend/tests
       - run: uv run --project backend --locked coverage report --fail-under=85
 
   frontend:

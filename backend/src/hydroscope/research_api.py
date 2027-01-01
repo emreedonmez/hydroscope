@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,6 +9,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 
+from .origins import browser_origins
 from .schema import BENCHMARKS, ROOT
 
 router = APIRouter(prefix="/api/v2", tags=["research"])
@@ -65,7 +65,7 @@ def allowed_origin(socket: WebSocket) -> bool:
         return True
     protocol = "https" if socket.url.scheme == "wss" else "http"
     same = f"{protocol}://{socket.headers.get('host')}"
-    dev = os.getenv("HYDROSCOPE_CORS", "http://127.0.0.1:5173,http://localhost:5173").split(",")
+    dev = browser_origins()
     return origin == same or origin in dev
 
 
