@@ -1,0 +1,215 @@
+{
+  "protocol": "uci-batch-v1",
+  "seed": 447,
+  "cycles": 284,
+  "blocks": 13,
+  "training_cycles": 1174,
+  "policy_cycles": 324,
+  "policy_accuracy": {
+    "temperature": 0.9004629629629629,
+    "flow_power": 0.9436728395061729
+  },
+  "extra": "flow_power",
+  "rows": [
+    {
+      "percent": 0,
+      "upgrades": 0,
+      "cost": 852,
+      "fixed": {
+        "correct": 1023,
+        "accuracy": 0.9005281690140845,
+        "macro_f1": 0.8954360993901018,
+        "severe_recall": 0.896,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 270,
+          "pump": 253,
+          "accumulator": 233
+        }
+      },
+      "ranked": {
+        "correct": 1023,
+        "accuracy": 0.9005281690140845,
+        "macro_f1": 0.8954360993901018,
+        "severe_recall": 0.896,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 270,
+          "pump": 253,
+          "accumulator": 233
+        }
+      },
+      "random_accuracy": 0.9005281690140842,
+      "delta_pp": 0.0,
+      "block_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 284,
+      "losses": 0
+    },
+    {
+      "percent": 25,
+      "upgrades": 71,
+      "cost": 994,
+      "fixed": {
+        "correct": 1028,
+        "accuracy": 0.9049295774647887,
+        "macro_f1": 0.9003463121762791,
+        "severe_recall": 0.912,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 268,
+          "pump": 256,
+          "accumulator": 237
+        }
+      },
+      "ranked": {
+        "correct": 1037,
+        "accuracy": 0.9128521126760564,
+        "macro_f1": 0.9097799217446352,
+        "severe_recall": 0.924,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 263,
+          "pump": 270,
+          "accumulator": 237
+        }
+      },
+      "random_accuracy": 0.9061223591549296,
+      "delta_pp": 0.7922535211267605,
+      "block_range": [
+        0.28957528957528955,
+        0.9578544061302682
+      ],
+      "wins": 17,
+      "ties": 257,
+      "losses": 10
+    },
+    {
+      "percent": 50,
+      "upgrades": 142,
+      "cost": 1136,
+      "fixed": {
+        "correct": 1032,
+        "accuracy": 0.9084507042253521,
+        "macro_f1": 0.9040219679025808,
+        "severe_recall": 0.916,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 267,
+          "pump": 262,
+          "accumulator": 236
+        }
+      },
+      "ranked": {
+        "correct": 1045,
+        "accuracy": 0.9198943661971831,
+        "macro_f1": 0.9167197069339544,
+        "severe_recall": 0.932,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 263,
+          "pump": 272,
+          "accumulator": 243
+        }
+      },
+      "random_accuracy": 0.9115228873239437,
+      "delta_pp": 1.1443661971830987,
+      "block_range": [
+        0.5747126436781609,
+        1.4367816091954022
+      ],
+      "wins": 16,
+      "ties": 262,
+      "losses": 6
+    },
+    {
+      "percent": 75,
+      "upgrades": 213,
+      "cost": 1278,
+      "fixed": {
+        "correct": 1044,
+        "accuracy": 0.9190140845070423,
+        "macro_f1": 0.9164547664758225,
+        "severe_recall": 0.928,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 265,
+          "pump": 268,
+          "accumulator": 244
+        }
+      },
+      "ranked": {
+        "correct": 1048,
+        "accuracy": 0.9225352112676056,
+        "macro_f1": 0.9209597673600558,
+        "severe_recall": 0.94,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 263,
+          "pump": 273,
+          "accumulator": 245
+        }
+      },
+      "random_accuracy": 0.9171302816901408,
+      "delta_pp": 0.35211267605633806,
+      "block_range": [
+        0.19305019305019305,
+        0.4789272030651341
+      ],
+      "wins": 6,
+      "ties": 276,
+      "losses": 2
+    },
+    {
+      "percent": 100,
+      "upgrades": 284,
+      "cost": 1420,
+      "fixed": {
+        "correct": 1048,
+        "accuracy": 0.9225352112676056,
+        "macro_f1": 0.9209597673600558,
+        "severe_recall": 0.94,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 263,
+          "pump": 273,
+          "accumulator": 245
+        }
+      },
+      "ranked": {
+        "correct": 1048,
+        "accuracy": 0.9225352112676056,
+        "macro_f1": 0.9209597673600558,
+        "severe_recall": 0.94,
+        "severe_total": 250,
+        "components": {
+          "cooler": 267,
+          "valve": 263,
+          "pump": 273,
+          "accumulator": 245
+        }
+      },
+      "random_accuracy": 0.9225352112676057,
+      "delta_pp": 0.0,
+      "block_range": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 284,
+      "losses": 0
+    }
+  ]
+}

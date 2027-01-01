@@ -19,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from threadpoolctl import threadpool_limits
 
 from .diagnostics import AcquisitionCosts, DecisionCosts, Settings, diagnose, feature_reader
+from .origins import browser_origins
 from .research_api import router as research_router
 from .robustness import corrupted_features
 from .schema import BENCHMARKS, BITS, CHANNELS, ROOT, ROWS, SEED
@@ -187,7 +188,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="HydroScope", version="1.0.0", lifespan=lifespan)
-origins = os.getenv("HYDROSCOPE_CORS", "http://127.0.0.1:5173,http://localhost:5173").split(",")
+origins = browser_origins()
 app.add_middleware(BodyLimit, allowed_origins=origins)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]", "testserver"]
@@ -200,6 +201,17 @@ app.add_middleware(
 )
 BASE = "/api/v1"
 app.include_router(research_router)
+
+
+@app.middleware("http")
+async def response_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.exception_handler(HTTPException)

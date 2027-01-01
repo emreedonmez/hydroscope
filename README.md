@@ -10,6 +10,14 @@ HydroScope is a CPU-only diagnostic workstation for hydraulic test rigs. It esti
 
 ![HydroScope overview with four component diagnoses and the hydraulic circuit schematic](docs/images/overview.png)
 
+## Equal-budget replay
+
+[Compare the five budgets](https://emreedonmez.github.io/hydroscope/?study=budget#benchmarks) · [Evaluation protocol](docs/BUDGET_PROTOCOL.md) · [Metrics](benchmarks/equal_budget.json) · [Paired cycles](benchmarks/equal_budget.csv)
+
+How should a batch of 284 cycles share 142 additional readings? Using the same simulated cost of 1,136 units, regular intervals produced 1,032 correct component predictions and uncertainty ranking produced 1,045 out of 1,136. The latter improved 16 cycles and worsened six. Pump and accumulator gained 10 and seven correct predictions respectively. Valve lost four. The two policies coincide when the quota is zero or full.
+
+This exploratory replay uses newly fitted forests and the previously studied UCI split. It schedules measurements across a batch. It does not establish performance on future equipment. [Data attribution](DATA_LICENSE.md)
+
 ## V2 research results
 
 V2 adds development-matched cost comparisons, asymmetric action losses, split-conformal coverage measurements, held-combination novelty detection and a fitted-Q benchmark. The V2 workstation includes both recorded systems and downloadable experimental evidence.
