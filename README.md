@@ -14,6 +14,8 @@ HydroScope is a CPU-only diagnostic workstation for hydraulic test rigs. It esti
 
 [Compare the five budgets](https://emreedonmez.github.io/hydroscope/?study=budget#benchmarks) · [Evaluation protocol](docs/BUDGET_PROTOCOL.md) · [Metrics](benchmarks/equal_budget.json) · [Paired cycles](benchmarks/equal_budget.csv)
 
+**Check the published numbers in one command.** From a checkout, run `python scripts/check_replay.py` with Python 3.10 or newer. It uses only the standard library. Compare the 50% row with the [interactive replay](https://emreedonmez.github.io/hydroscope/?study=budget#benchmarks). The script cross-checks the CSV against the JSON across five budgets. It cannot establish whether the underlying predictions are correct. [Reproduce the model run](docs/BUDGET_PROTOCOL.md)
+
 How should a batch of 284 cycles share 142 additional readings? Using the same simulated cost of 1,136 units, regular intervals produced 1,032 correct component predictions and uncertainty ranking produced 1,045 out of 1,136. The latter improved 16 cycles and worsened six. Pump and accumulator gained 10 and seven correct predictions respectively. Valve lost four. The two policies coincide when the quota is zero or full.
 
 This exploratory replay uses newly fitted forests and the previously studied UCI split. It schedules measurements across a batch. It does not establish performance on future equipment. [Data attribution](DATA_LICENSE.md)
