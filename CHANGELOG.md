@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Check the paired CSV against the five published equal-budget summaries with Python alone. CI runs the same consistency check on Linux and Windows.
+
 ## 2.0.0-rc.1
 
 - Add development-matched sensor acquisition comparisons, paired block intervals, asymmetric loss profiles and a CPU fitted-Q baseline.
